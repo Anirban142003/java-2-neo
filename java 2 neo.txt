@@ -1,0 +1,46 @@
+import java.io.*;
+
+// Step 1: Student class implements Serializable
+class Student implements Serializable {
+    private int studentID;
+    private String name;
+    private String grade;
+
+    // Constructor
+    public Student(int studentID, String name, String grade) {
+        this.studentID = studentID;
+        this.name = name;
+        this.grade = grade;
+    }
+
+    // Method to display student details
+    public void display() {
+        System.out.println("Student ID: " + studentID);
+        System.out.println("Name: " + name);
+        System.out.println("Grade: " + grade);
+    }
+}
+
+public class StudentSerialization {
+    public static void main(String[] args) {
+        // Create a student object
+        Student s1 = new Student(101, "Anirban", "A");
+
+        // Step 2: Serialize the object
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("student.ser"))) {
+            oos.writeObject(s1);
+            System.out.println("Student object serialized and saved to student.ser");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        // Step 3: Deserialize the object
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("student.ser"))) {
+            Student s2 = (Student) ois.readObject();
+            System.out.println("\nStudent object deserialized successfully:");
+            s2.display();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+}
